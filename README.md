@@ -1,2 +1,35 @@
-# panelpath
-An open-source platform for creating, customizing and sharing comic reading guides.
+# PanelPath
+
+PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The initial release is a landing page with a fictional example reading order.
+
+## Local setup
+
+Install Node.js 24 LTS (Node.js 22.13+ on the 22.x release line also works) and pnpm 11.25.0, as pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [the local app](http://localhost:3000). The landing page works without environment variables, service accounts, or API keys.
+
+## Development commands
+
+| Command             | Purpose                                                     |
+| ------------------- | ----------------------------------------------------------- |
+| `pnpm check`        | Run linting, the formatting check, and strict type checking |
+| `pnpm lint`         | Run ESLint with warnings treated as failures                |
+| `pnpm format`       | Apply Prettier formatting                                   |
+| `pnpm format:check` | Check formatting without modifying files                    |
+| `pnpm typecheck`    | Generate Next.js route types and run TypeScript             |
+| `pnpm build`        | Create a production build                                   |
+| `pnpm start`        | Serve the production build after `pnpm build`               |
+
+## Project documentation
+
+- [Project goals and scope](docs/PROJECT.md)
+- [Application architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Repository guidelines](AGENTS.md)
+
+PanelPath uses the [MIT License](LICENSE).

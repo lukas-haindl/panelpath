@@ -1,0 +1,128 @@
+.illustration {
+  display: grid;
+  aspect-ratio: 1.28;
+  grid-template: 1.12fr 0.88fr / 1.35fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: #191c15;
+  border: 1px solid #191c15;
+  border-radius: 12px;
+  box-shadow: 5px 6px 0 #9ca18c;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sun {
+  grid-row: span 2;
+  border-radius: 6px 0 0 6px;
+  background:
+    radial-gradient(#6b7a29 0.7px, transparent 1px) 0 0 / 5px 5px,
+    #d7f85b;
+}
+
+.sun::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 12deg at 48% 46%,
+    #1d2516 0deg 2deg,
+    transparent 2deg 17deg
+  );
+  mask-image: radial-gradient(ellipse at 48% 46%, transparent 19%, black 62%);
+  content: "";
+}
+
+.sun::after {
+  position: absolute;
+  top: 46%;
+  left: 48%;
+  width: 61%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 3px solid #1d2516;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, #1d2516 0 2px, transparent 2px 8px), #eaff9e;
+  box-shadow:
+    0 0 0 6px #d7f85b,
+    0 0 0 8px #1d2516;
+  content: "";
+}
+
+.satellite {
+  border-radius: 0 6px 0 0;
+  background:
+    radial-gradient(#fbf7ff 0.8px, transparent 1.2px) 6px 8px / 21px 19px,
+    #a8a0dc;
+}
+
+.satellite::before,
+.satellite::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid #25223e;
+  content: "";
+}
+
+.satellite::before {
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #f1eaff 36%,
+    #7970ad 37% 67%,
+    #554c87 68%
+  );
+}
+
+.satellite::after {
+  width: 74%;
+  height: 23%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  border-radius: 50%;
+}
+
+.skyline {
+  border-radius: 0 0 6px 0;
+  background: repeating-linear-gradient(0deg, #f7f0da 0 4px, #e3dbbe 4px 5px);
+}
+
+.skyline::after {
+  position: absolute;
+  inset: 0 0 0 7%;
+  background:
+    radial-gradient(#f7f0da 0.7px, transparent 1px) 0 0 / 7px 8px,
+    #292c22;
+  clip-path: polygon(
+    0 100%,
+    0 73%,
+    12% 73%,
+    12% 59%,
+    24% 59%,
+    24% 44%,
+    33% 44%,
+    33% 30%,
+    47% 30%,
+    47% 68%,
+    59% 68%,
+    59% 48%,
+    69% 48%,
+    69% 35%,
+    79% 35%,
+    79% 55%,
+    88% 55%,
+    88% 19%,
+    96% 19%,
+    96% 10%,
+    100% 10%,
+    100% 100%
+  );
+  content: "";
+}
