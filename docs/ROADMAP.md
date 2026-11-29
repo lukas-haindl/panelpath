@@ -5,11 +5,11 @@
 - Establish the App Router project, shared UI and theme conventions, and contributor docs.
 - Ship a responsive landing page with a fictional example and verify the production build.
 
-## Guide authoring
+## Guide authoring and issue-level filtering
 
-- Define guides, individual issues, and ordered guide entries with optional notes.
-- Build an editor for adding, removing, and reordering issues, including a keyboard-accessible reorder control.
-- Validate the editing and reading experience with fictional fixtures.
+- The prototype editor supports adding, removing, and reordering fictional issues with drag-and-drop or keyboard-accessible buttons.
+- Authors can add notes, mark each issue essential or optional, and curate character, team, and story arc tags at the entry level.
+- The reader preview supports issue-level character and team filters and an essentials-only view. Essential issues survive filters in the author's reading order, and story arc tags appear on entries.
 
 ## Accounts, persistence, and sharing
 
@@ -20,5 +20,6 @@
 ## Discovery and comic metadata
 
 - Add public guide discovery and filtering by character, team, and story arc.
+- Reuse issue-level character and team filtering in published guide views.
 - Integrate Metron for issue lookup after confirming metadata usage terms, attribution, and request limits.
 - Establish community reporting and moderation workflows before encouraging wider participation.
