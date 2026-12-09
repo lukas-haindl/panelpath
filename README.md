@@ -4,7 +4,9 @@ PanelPath is a non-commercial, open-source project for creating, customizing, an
 
 ## Local setup
 
-Install Node.js 24 LTS (Node.js 22.13+ on the 22.x release line also works) and pnpm 11.25.0, as pinned in `package.json`.
+Install pnpm 11.25.0, as pinned in `package.json`. If installing pnpm through npm, use Node.js 24 LTS.
+
+The project pins Node.js 24.22.3 through `devEngines.runtime`. `pnpm install` downloads this runtime when needed, and pnpm uses it for project scripts regardless of the global Node.js version. The first install requires network access to download the runtime. Use `pnpm exec node --version` to verify the project runtime.
 
 ```sh
 pnpm install --frozen-lockfile
