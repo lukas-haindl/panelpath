@@ -29,7 +29,7 @@ export default function NewGuidePage() {
               Build a reading order and preview what readers can filter.
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              This draft resets when you leave or reload the editor.
+              Keep one draft on this browser. No account or public publishing.
             </p>
           </div>
           <Button asChild variant="outline">

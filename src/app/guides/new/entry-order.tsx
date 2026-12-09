@@ -9,6 +9,7 @@ import { useRef, useState, type PointerEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { characters, storyArcs, teams } from "@/lib/fictional-catalog";
+import { draftLimits } from "@/lib/local-draft";
 import type { ComicIssue, ReadingGuideEntry } from "@/lib/reading-guide";
 import { cn } from "@/lib/utils";
 
@@ -266,6 +267,7 @@ export function EntryOrder({
                         (optional)
                       </span>
                       <textarea
+                        maxLength={draftLimits.notes}
                         rows={2}
                         value={entry.notes}
                         onChange={(event) =>
