@@ -21,7 +21,7 @@ ESLint uses the Next.js Core Web Vitals, TypeScript, and React Hooks presets. Pr
 ## Guide editing and issue-level filtering
 
 - `ComicIssue` contains catalog metadata. Each `ReadingGuideEntry` references an issue ID and stores its guide-specific notes, essential or optional relevance, and curated character, team, and story arc tags. Each issue can appear once per guide. The entry array is the author's reading order.
-- The editor keeps the draft and preview controls in React state. Local pointer handling provides drag-and-drop. Move up and down controls use the same ordering operation and announce the new position to assistive technology.
+- The editor exposes its draft through a route-local `useLocalDraft` hook backed by a small external store. Preview controls remain React state. Local pointer handling provides drag-and-drop. Move up and down controls use the same ordering operation and announce the new position to assistive technology.
 - The preview derives a list from the current guide and filters. An optional issue must match both filters when both are set. Essential issues bypass character and team filters, and essentials-only excludes every optional issue. The display keeps each item's original position. Story arc tags are displayed on entries.
 - The TypeScript domain functions have no React or browser dependency. `pnpm test` runs their tests with Node's built-in test runner.
 
@@ -37,6 +37,14 @@ ESLint uses the Next.js Core Web Vitals, TypeScript, and React Hooks presets. Pr
 - The Server Component at `/` passes lightweight catalog summaries into `src/app/guide-discovery.tsx`; full entry data stays outside that client boundary. Spotlight links render on the server from the same fixture metadata.
 - `src/lib/guide-discovery.ts` filters by a single character and/or team, combining both choices. With no choices it preserves curated catalog order. It also projects summaries and orders editorial spotlight picks without modifying the source fixtures.
 - Interest buttons expose pressed state and use native keyboard activation. Selection updates the list immediately; a live result count announces changes. Clear and skip reset both choices, and the no-match action restores results with focus on the list heading. Choices are session state and do not alter reader filters or editor drafts.
+
+## Browser-local draft
+
+- `src/lib/local-draft.ts` owns the versioned `panelpath.reading-guide-draft` localStorage record and validates it as untrusted input. It reconstructs only supported fields, rejects unsupported versions, unknown/duplicate issues and tags, invalid relevance, wrong types and oversized text. Editor fields enforce the same text limits.
+- `useSyncExternalStore` uses a stable loading snapshot for SSR/hydration. Storage is read on subscription after hydration; no initial empty guide is written. Only explicit edits persist a full versioned snapshot. A new editor instance restores that snapshot, including order and all entry metadata.
+- Storage access/write errors retain editable session state and show an explicit fallback. Reset requires an inline confirmation and removes only the draft key; failed removal retains work and reports failure. Successful reset clears preview state and focuses the title.
+- No service, credentials, public reads or backend mutations are introduced. Multiple tabs are not synchronized; the last successful writer wins. Invalid/obsolete records remain untouched until the user edits or discards. Theme preferences use a separate key.
+- Tests use an injected storage adapter to cover schema validation, no initial writes, restore/reopen, reset, read/write/removal failures, and session fallback.
 
 ## Future data boundaries
 

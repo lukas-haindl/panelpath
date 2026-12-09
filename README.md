@@ -13,7 +13,32 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the local app](http://localhost:3000), [demo guide catalog](http://localhost:3000/guides), or [guide editor](http://localhost:3000/guides/new). All work without environment variables, service accounts, or API keys. Editor drafts reset when you leave or reload the editor.
+Open [the local app](http://localhost:3000), [demo guide catalog](http://localhost:3000/guides), or [guide editor](http://localhost:3000/guides/new). All work without environment variables, service accounts, or API keys. The editor restores one versioned draft from this browser's local storage across reloads and leave/return. If storage is unavailable, the editor reports a session-only fallback.
+
+## Combined beta smoke test
+
+Verified implementation: `14588e121e6de9282040adabb2e518c9de10259b` on 2026-12-09, with Node.js 24.22.3 and pnpm 11.25.0. Clean-checkout install, checks, all 27 tests, build and production start passed. The combined browser path below passed at 375 px with keyboard controls in light and dark mode. Storage corruption and denial were tested through injected storage adapters; screen-reader speech and other browser engines were not manually verified.
+
+From a clean checkout, with pnpm 11.25.0:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm test
+pnpm build
+pnpm start
+```
+
+1. Open `/`, choose Mira Vale, and open Orbit City: First Contact from the narrowed list.
+2. Compare the five original issues with Mira Vale + Relay Crew (positions 1, 3, 4, 5), then Essentials only (1, 4). Clear filters restores all five.
+3. Return home and choose Create a guide. Enter a title and description, add Orbit City #1 and Signal Lost #3, then move Signal Lost #3 up using the keyboard. Edit a note, character/team/arc tags and Essential relevance on Orbit City #1.
+4. Reload. Verify the title, description, issue order, note, relevance and all tags are restored. Leave via the logo and return to Create a guide; verify the same draft returns and the storage notice says it was restored.
+5. Activate Reset draft, then Keep editing to cancel. Reset again and confirm Discard draft. The editor clears and focuses the title; another reload remains empty.
+6. Repeat the keyboard path at 375 px in light and dark mode. Check visible focus, readable storage notices and no horizontal scrolling.
+
+Malformed/unsupported saved drafts, hydration protection, reset, unavailable storage, quota errors and failed removal are also covered by `pnpm test`. If removal fails, the editor retains the current work and reports that the saved copy could not be removed.
+
+Known beta limits: one draft per browser origin, no accounts, backup, cloud sync or publishing. Clearing browser data loses the draft. Multiple open editors are not synchronized; the last successful save wins. Invalid or unsupported versions start an empty recovery view and are replaced only by an explicit edit or discard. Title, description and notes are limited to 200, 10,000 and 5,000 characters respectively. Reader filters and catalog search are temporary view state.
 
 ## Demo reader smoke test
 
@@ -42,7 +67,7 @@ These URLs serve fixed in-repository demos, not published editor drafts. Filter 
 | `pnpm format`       | Apply Prettier formatting                                   |
 | `pnpm format:check` | Check formatting without modifying files                    |
 | `pnpm typecheck`    | Generate Next.js route types and run TypeScript             |
-| `pnpm test`         | Run the domain, demo fixture and discovery tests            |
+| `pnpm test`         | Run domain, fixture, discovery and local draft tests        |
 | `pnpm build`        | Create a production build                                   |
 | `pnpm start`        | Serve the production build after `pnpm build`               |
 
