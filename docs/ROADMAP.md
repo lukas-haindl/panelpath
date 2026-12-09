@@ -10,6 +10,7 @@
 - The prototype editor supports adding, removing, and reordering fictional issues with drag-and-drop or keyboard-accessible buttons.
 - Authors can add notes, mark each issue essential or optional, and curate character, team, and story arc tags at the entry level.
 - The reader preview supports issue-level character and team filters and an essentials-only view. Essential issues survive filters in the author's reading order, and story arc tags appear on entries.
+- One versioned local draft preserves guide details, ordered entries, notes, relevance and tags across reloads and leave/return. The editor validates saved data, confirms reset and reports session-only storage fallback. The README documents the combined beta smoke path.
 
 ## Accounts, persistence, and sharing
 
