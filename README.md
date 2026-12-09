@@ -1,6 +1,6 @@
 # PanelPath
 
-PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The current prototype includes a landing page, an interactive editor, and three original fictional demo reading guides.
+PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The current prototype includes an interests-first landing page, an interactive editor, and three original fictional demo reading guides.
 
 ## Local setup
 
@@ -16,6 +16,10 @@ pnpm dev
 Open [the local app](http://localhost:3000), [demo guide catalog](http://localhost:3000/guides), or [guide editor](http://localhost:3000/guides/new). All work without environment variables, service accounts, or API keys. Editor drafts reset when you leave or reload the editor.
 
 ## Demo reader smoke test
+
+Start at `/` to discover a guide by character or team. With no choices, all three curated demos appear. Choose Oren Flint to narrow the list to Night Shift, then Relay Crew to see the no-match recovery. Clear interests or Show all guides restores the list; Skip also clears choices and jumps to the guide list. Select a guide title to open its reader. The compact Current Hot Guides section uses editorial fixture metadata and links to the same reader routes.
+
+Check selection, deselection, skip, recovery, and a guide link by keyboard, with visible focus and no horizontal scrolling at 375 px in both color schemes. A first visit defaults to light even when the browser prefers dark. Toggle dark and reload to verify the saved choice survives. Existing saved light, dark or system preferences are honored.
 
 Open these URLs directly in a fresh browser session:
 
@@ -38,7 +42,7 @@ These URLs serve fixed in-repository demos, not published editor drafts. Filter 
 | `pnpm format`       | Apply Prettier formatting                                   |
 | `pnpm format:check` | Check formatting without modifying files                    |
 | `pnpm typecheck`    | Generate Next.js route types and run TypeScript             |
-| `pnpm test`         | Run the reading guide domain and demo fixture tests         |
+| `pnpm test`         | Run the domain, demo fixture and discovery tests            |
 | `pnpm build`        | Create a production build                                   |
 | `pnpm start`        | Serve the production build after `pnpm build`               |
 
