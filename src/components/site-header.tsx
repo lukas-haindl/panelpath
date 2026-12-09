@@ -28,8 +28,11 @@ export function SiteHeader() {
           </Link>
           <nav
             aria-label="Main navigation"
-            className="flex items-center gap-2 sm:gap-3"
+            className="flex flex-wrap items-center gap-2 sm:gap-3"
           >
+            <Button asChild variant="outline">
+              <Link href="/guides">Demo guides</Link>
+            </Button>
             <Button asChild variant="outline">
               <a href={repositoryUrl}>
                 <CodeXml aria-hidden="true" />
