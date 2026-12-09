@@ -1,6 +1,6 @@
 # PanelPath
 
-PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The current prototype includes a landing page and an interactive editor with a fictional comic catalog.
+PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The current prototype includes a landing page, an interactive editor, and three original fictional demo reading guides.
 
 ## Local setup
 
@@ -13,7 +13,21 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the local app](http://localhost:3000) or go directly to [the guide editor](http://localhost:3000/guides/new). Both work without environment variables, service accounts, or API keys. Editor drafts reset when you leave or reload the editor.
+Open [the local app](http://localhost:3000), [demo guide catalog](http://localhost:3000/guides), or [guide editor](http://localhost:3000/guides/new). All work without environment variables, service accounts, or API keys. Editor drafts reset when you leave or reload the editor.
+
+## Demo reader smoke test
+
+Open these URLs directly in a fresh browser session:
+
+- [Orbit City: First Contact](http://localhost:3000/guides/orbit-city-beginnings)
+- [Night Shift: Under the Grid](http://localhost:3000/guides/night-shift-signals)
+- [City Side Trips](http://localhost:3000/guides/city-side-trips)
+
+In First Contact, select Mira Vale and Relay Crew. Positions 1, 3, 4 and 5 remain; essential position 4 stays despite matching neither filter. Turn on Essentials only to show positions 1 and 4, then use Clear filters to restore all five issues. Notes and character/team/arc tags stay attached to their issues.
+
+In City Side Trips, select Mira Vale and Night Shift to see the no-match message, then clear the filters. Essentials only also yields no matches because all three entries are optional. An empty editor preview instead says the guide is empty. An unknown URL such as `/guides/missing-guide` shows a guide-specific 404 with a link back to the catalog. Check the selectors, checkbox and Clear filters by keyboard and at phone width in light and dark mode.
+
+These URLs serve fixed in-repository demos, not published editor drafts. Filter choices reset on reload. Spotlight metadata is an editorial demo selection, not live ranking.
 
 ## Development commands
 
@@ -24,7 +38,7 @@ Open [the local app](http://localhost:3000) or go directly to [the guide editor]
 | `pnpm format`       | Apply Prettier formatting                                   |
 | `pnpm format:check` | Check formatting without modifying files                    |
 | `pnpm typecheck`    | Generate Next.js route types and run TypeScript             |
-| `pnpm test`         | Run the reading guide domain tests                          |
+| `pnpm test`         | Run the reading guide domain and demo fixture tests         |
 | `pnpm build`        | Create a production build                                   |
 | `pnpm start`        | Serve the production build after `pnpm build`               |
 

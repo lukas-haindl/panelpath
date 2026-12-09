@@ -43,6 +43,19 @@ export interface ReaderFilters {
   readonly essentialsOnly?: boolean;
 }
 
+/** Derive discovery metadata from entries so it cannot drift from the guide. */
+export function getGuideDiscoveryTags(guide: ReadingGuide) {
+  function collect(field: "characterIds" | "teamIds" | "storyArcIds") {
+    return [...new Set(guide.entries.flatMap((entry) => entry[field]))];
+  }
+
+  return {
+    characterIds: collect("characterIds"),
+    teamIds: collect("teamIds"),
+    storyArcIds: collect("storyArcIds"),
+  };
+}
+
 export function addIssue(
   guide: ReadingGuide,
   issueId: ComicIssue["id"],

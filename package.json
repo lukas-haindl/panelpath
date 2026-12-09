@@ -22,7 +22,7 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --experimental-strip-types --test src/lib/reading-guide.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/reading-guide.test.ts src/lib/demo-guides.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck"
   },

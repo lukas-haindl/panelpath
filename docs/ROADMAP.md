@@ -13,6 +13,8 @@
 
 ## Accounts, persistence, and sharing
 
+- Fixed fictional demo guides are available at stable reader URLs, with shared issue-level filters, essentials-only and clear controls. This does not publish editor drafts.
+
 - Introduce Supabase and PostgreSQL with migrations and row-level security policies for drafts and published guides.
 - Add accounts and ownership, then support durable drafts and published guides with shareable URLs.
 - Test author-only mutations and public read access before opening publication.
