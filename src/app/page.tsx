@@ -1,114 +1,100 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
+import { demoGuides } from "@/lib/demo-guides";
+import { characters, teams } from "@/lib/fictional-catalog";
+import { getDiscoveryGuides, getSpotlightGuides } from "@/lib/guide-discovery";
 
-import styles from "./page.module.css";
+import { GuideDiscovery } from "./guide-discovery";
 
 const repositoryUrl = "https://github.com/lukas-haindl/panelpath";
 
-const exampleIssues = [
-  {
-    title: "Orbit City #1",
-    note: "Meet the crew and learn how the city stays in orbit.",
-  },
-  {
-    title: "Signal Lost #3",
-    note: "Read this crossover next to see who sent the distress call.",
-  },
-  {
-    title: "Orbit City #2",
-    note: "Return to the main series for the fallout.",
-  },
-];
-
 export default function Home() {
+  const spotlights = getSpotlightGuides(demoGuides);
+
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-
       <main id="main" tabIndex={-1} className="flex-1">
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-14 pb-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:py-24">
-          <div>
-            <h1 className="text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.95] font-black tracking-[-0.07em] text-balance">
-              Find your way through comics.
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-              PanelPath is an open-source project for building and sharing comic
-              reading guides, one issue at a time.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild>
-                <Link href="/guides/new">Create a reading guide</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <a href="#example-guide">View an example guide</a>
-              </Button>
-            </div>
-          </div>
-
-          <div className={styles.illustration} aria-hidden="true">
-            <div className={`${styles.panel} ${styles.sun}`} />
-            <div className={`${styles.panel} ${styles.satellite}`} />
-            <div className={`${styles.panel} ${styles.skyline}`} />
-          </div>
-        </section>
-
-        <section
-          id="example-guide"
-          aria-labelledby="example-title"
-          className="border-y border-border bg-surface"
-        >
-          <div className="mx-auto grid max-w-6xl gap-7 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.75fr_1fr] lg:gap-16">
-            <div>
-              <p className="mb-3 text-sm font-semibold text-muted-foreground">
-                Example guide · Fictional comics
+        <div className="mx-auto max-w-6xl px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20">
+          <header className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-10">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-bold tracking-widest text-muted-foreground uppercase">
+                A way into the story
               </p>
+              <h1 className="text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.05] font-black tracking-[-0.06em] text-balance">
+                Which characters or teams do you like?
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Start with a favorite. Find a reading path through our original
+                fictional city, one comic issue at a time.
+              </p>
+            </div>
+            <Button asChild variant="outline">
+              <Link href="/guides/new">
+                Create a guide
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </header>
+
+          <GuideDiscovery
+            guides={getDiscoveryGuides(demoGuides)}
+            characters={characters}
+            teams={teams}
+          />
+
+          <section
+            aria-labelledby="hot-guides-heading"
+            className="mt-10 border-t-2 border-foreground pt-7 sm:mt-14"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2
-                id="example-title"
-                className="text-3xl font-extrabold tracking-tight sm:text-4xl"
+                id="hot-guides-heading"
+                className="text-2xl font-extrabold tracking-tight"
               >
-                An Orbit City reading order
+                Current Hot Guides
               </h2>
-              <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
-                This sample mixes issues from two series and explains where the
-                crossover fits.
-              </p>
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+                Editor's demo picks
+              </span>
             </div>
-            <ol
-              className="divide-y divide-border rounded-xl border border-border bg-background"
-              role="list"
-            >
-              {exampleIssues.map((issue, index) => (
-                <li
-                  key={issue.title}
-                  className="flex items-start gap-4 px-4 py-4 sm:px-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-md bg-accent text-sm font-semibold tabular-nums"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-bold">{issue.title}</h3>
-                    <p className="mt-0.5 text-muted-foreground">{issue.note}</p>
-                  </div>
+            <p className="mt-2 text-sm text-muted-foreground">
+              A curated demo selection, not live rankings or community
+              analytics.
+            </p>
+            <ul role="list" className="mt-5 grid gap-x-10 sm:grid-cols-2">
+              {spotlights.map((guide) => (
+                <li key={guide.id} className="border-b border-border py-4">
+                  <h3 className="text-lg font-bold">
+                    <Link
+                      href={`/guides/${guide.slug}`}
+                      className="underline decoration-border underline-offset-4 hover:decoration-foreground"
+                    >
+                      {guide.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {guide.reason} · {guide.issueCount} issues
+                  </p>
                 </li>
               ))}
-            </ol>
-          </div>
-        </section>
+            </ul>
+          </section>
+        </div>
       </main>
-
-      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-muted-foreground sm:px-8">
-        <span>PanelPath · MIT licensed</span>
-        <a
-          href={`${repositoryUrl}/issues`}
-          className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline"
-        >
-          Give feedback on GitHub
-        </a>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-muted-foreground sm:px-8">
+          <span>PanelPath · Open source · MIT licensed</span>
+          <a
+            href={`${repositoryUrl}/issues`}
+            className="font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline"
+          >
+            Give feedback on GitHub
+          </a>
+        </div>
       </footer>
     </div>
   );

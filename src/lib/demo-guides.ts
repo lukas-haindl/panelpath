@@ -1,8 +1,10 @@
-import type { ReadingGuide } from "./reading-guide.ts";
+import type { ReadingGuide, ReadingGuideEntry } from "./reading-guide.ts";
 
 export interface DemoGuide extends ReadingGuide {
   readonly id: string;
   readonly slug: string;
+  /** The guide's editorial focus, excluding incidental crossover appearances. */
+  readonly interests: Pick<ReadingGuideEntry, "characterIds" | "teamIds">;
   /** Editorial demo selection, never a live popularity ranking. */
   readonly spotlight: {
     readonly order: number;
@@ -15,6 +17,7 @@ export const demoGuides: readonly DemoGuide[] = [
     id: "demo-orbit-city-beginnings",
     slug: "orbit-city-beginnings",
     title: "Orbit City: First Contact",
+    interests: { characterIds: ["mira-vale"], teamIds: ["relay-crew"] },
     description:
       "Start with Mira Vale above the clouds, follow a distress call below the city, and return after the blackout. Side trips introduce the engineers who make the crossover possible.",
     spotlight: {
@@ -70,6 +73,10 @@ export const demoGuides: readonly DemoGuide[] = [
     id: "demo-night-shift-signals",
     slug: "night-shift-signals",
     title: "Night Shift: Under the Grid",
+    interests: {
+      characterIds: ["oren-flint", "ren-iko"],
+      teamIds: ["night-shift"],
+    },
     description:
       "Follow Oren and Ren from a buried signal to the transmitter. This route starts underground and crosses into Signal Lost only after the engineers have found their own clues.",
     spotlight: {
@@ -116,6 +123,10 @@ export const demoGuides: readonly DemoGuide[] = [
     id: "demo-city-side-trips",
     slug: "city-side-trips",
     title: "City Side Trips",
+    interests: {
+      characterIds: ["mira-vale", "ren-iko"],
+      teamIds: ["relay-crew", "night-shift"],
+    },
     description:
       "Already read the main story? Explore three optional character moments around the blackout. There are no essential entries here, so you can choose a detour or skip them all.",
     spotlight: null,

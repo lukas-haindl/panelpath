@@ -28,6 +28,20 @@ test("demo guides have unique stable IDs, routable slugs and valid editorial met
     assert.notEqual(guide.slug, "new", "The editor route is reserved");
     assert.ok(guide.title.trim());
     assert.ok(guide.description.trim());
+    const availableTags = getGuideDiscoveryTags(guide);
+    for (const field of ["characterIds", "teamIds"] as const) {
+      assert.ok(guide.interests[field].length > 0);
+      assert.equal(
+        new Set(guide.interests[field]).size,
+        guide.interests[field].length,
+      );
+      for (const id of guide.interests[field]) {
+        assert.ok(
+          availableTags[field].includes(id),
+          "Editorial interests must appear in the guide",
+        );
+      }
+    }
     assert.equal(getDemoGuide(guide.slug), guide);
     if (guide.spotlight) {
       assert.ok(

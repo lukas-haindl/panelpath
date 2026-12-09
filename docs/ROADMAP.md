@@ -21,6 +21,8 @@
 
 ## Discovery and comic metadata
 
+- The landing now discovers fixed demo guides by their editorial character/team focus, with clear/skip recovery and curated spotlight links. New visitors default to light while explicit theme choices persist.
+
 - Add public guide discovery and filtering by character, team, and story arc.
 - Reuse issue-level character and team filtering in published guide views.
 - Integrate Metron for issue lookup after confirming metadata usage terms, attribution, and request limits.
