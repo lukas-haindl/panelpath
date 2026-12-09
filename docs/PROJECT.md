@@ -6,11 +6,12 @@ PanelPath helps comic readers answer what to read next. A reading guide explains
 
 - Let guide authors select and reorder issues and explain choices with notes.
 - Help readers discover public guides by character, team, or story arc.
+- Let readers filter optional issues within a guide by character and team while keeping essential issues in the author's reading order. Readers can also choose an essentials-only view.
 - Give published guides shareable links so readers can recommend a specific reading order.
 - Keep contributions approachable and develop the project in public under the MIT license.
 
-## Initial milestone
+## Current prototype
 
-The landing page introduces the project and shows a fictional, read-only guide. It includes a responsive layout, system-aware dark mode, and a link to the source repository. Guide editing, discovery, public guide publishing, accounts, persistence, and external comic metadata are future milestones.
+The landing page introduces the project with a fictional reading order. At `/guides/new`, authors can search a fictional catalog, order issues, add notes and character, team, and story arc tags, and mark each issue essential or optional. The reader preview applies issue-level character and team filters together. Essential issues stay visible, and filtered results preserve their positions in the original guide. Story arc tags appear in the preview. Drafts live in the editor until the page is left or reloaded. Public guide discovery, publishing, accounts, persistence, and external comic metadata are future milestones.
 
 The product is centered on original descriptions and issue ordering. It does not distribute scans or digitized comics.

@@ -1,0 +1,48 @@
+.field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.field::placeholder {
+  color: var(--muted-foreground);
+}
+
+.cover {
+  width: 2rem;
+  height: 2.75rem;
+  flex: none;
+  border: 2px solid #20231a;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 52% 42%, #222918 10%, transparent 12%),
+    repeating-conic-gradient(
+      from 25deg at 52% 42%,
+      #222918 0deg 5deg,
+      transparent 5deg 43deg
+    ),
+    #d7f85b;
+}
+
+.cover[data-series="Night Shift"] {
+  background:
+    linear-gradient(153deg, transparent 46%, #292443 47% 53%, transparent 54%),
+    repeating-linear-gradient(0deg, #ccc5ee 0 3px, #948abc 3px 4px);
+}
+
+.cover[data-series="Signal Lost"] {
+  background:
+    radial-gradient(circle at 45% 50%, #252319 12%, transparent 14%),
+    repeating-radial-gradient(circle at 45% 50%, #f5eac6 0 3px, #252319 4px 5px);
+}
