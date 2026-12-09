@@ -1,7 +1,6 @@
-import { BookOpen, CodeXml } from "lucide-react";
 import Link from "next/link";
 
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 
 import styles from "./page.module.css";
@@ -26,38 +25,7 @@ const exampleIssues = [
 export default function Home() {
   return (
     <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-background focus:p-4"
-      >
-        Skip to content
-      </a>
-
-      <header className="border-b border-border">
-        <div className="mx-auto flex min-h-18 max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight"
-          >
-            <span className="grid size-9 place-items-center rounded-md bg-primary text-primary-foreground">
-              <BookOpen aria-hidden="true" size={19} strokeWidth={2.5} />
-            </span>
-            PanelPath
-          </Link>
-          <nav
-            aria-label="Main navigation"
-            className="flex items-center gap-2 sm:gap-3"
-          >
-            <Button asChild variant="outline">
-              <a href={repositoryUrl}>
-                <CodeXml aria-hidden="true" />
-                GitHub
-              </a>
-            </Button>
-            <ThemeToggle />
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main" tabIndex={-1} className="flex-1">
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-14 pb-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:gap-14 lg:py-24">
@@ -69,9 +37,14 @@ export default function Home() {
               PanelPath is an open-source project for building and sharing comic
               reading guides, one issue at a time.
             </p>
-            <Button asChild className="mt-8">
-              <a href="#example-guide">View an example guide</a>
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild>
+                <Link href="/guides/new">Create a reading guide</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <a href="#example-guide">View an example guide</a>
+              </Button>
+            </div>
           </div>
 
           <div className={styles.illustration} aria-hidden="true">

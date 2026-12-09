@@ -2,6 +2,7 @@
   "name": "panelpath",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "packageManager": "pnpm@11.25.0",
   "engines": {
@@ -21,6 +22,7 @@
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "node --experimental-strip-types --test src/lib/reading-guide.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck"
   },

@@ -1,6 +1,6 @@
 # PanelPath
 
-PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The initial release is a landing page with a fictional example reading order.
+PanelPath is a non-commercial, open-source project for creating, customizing, and sharing comic book reading guides. The current prototype includes a landing page and an interactive editor with a fictional comic catalog.
 
 ## Local setup
 
@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the local app](http://localhost:3000). The landing page works without environment variables, service accounts, or API keys.
+Open [the local app](http://localhost:3000) or go directly to [the guide editor](http://localhost:3000/guides/new). Both work without environment variables, service accounts, or API keys. Editor drafts reset when you leave or reload the editor.
 
 ## Development commands
 
@@ -24,6 +24,7 @@ Open [the local app](http://localhost:3000). The landing page works without envi
 | `pnpm format`       | Apply Prettier formatting                                   |
 | `pnpm format:check` | Check formatting without modifying files                    |
 | `pnpm typecheck`    | Generate Next.js route types and run TypeScript             |
+| `pnpm test`         | Run the reading guide domain tests                          |
 | `pnpm build`        | Create a production build                                   |
 | `pnpm start`        | Serve the production build after `pnpm build`               |
 
