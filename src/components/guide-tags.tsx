@@ -1,12 +1,27 @@
 import { characters, storyArcs, teams } from "@/lib/fictional-catalog";
 import { getGuideDiscoveryTags, type ReadingGuide } from "@/lib/reading-guide";
+import type { ReaderTagCatalog } from "./reading-guide-reader";
 
-export function GuideTags({ guide }: { guide: ReadingGuide }) {
+export function GuideTags({
+  guide,
+  tagCatalog = { characters, teams, storyArcs },
+}: {
+  guide: ReadingGuide;
+  tagCatalog?: ReaderTagCatalog;
+}) {
   const tags = getGuideDiscoveryTags(guide);
   const groups = [
-    { label: "Characters", options: characters, ids: tags.characterIds },
-    { label: "Teams", options: teams, ids: tags.teamIds },
-    { label: "Story arcs", options: storyArcs, ids: tags.storyArcIds },
+    {
+      label: "Characters",
+      options: tagCatalog.characters,
+      ids: tags.characterIds,
+    },
+    { label: "Teams", options: tagCatalog.teams, ids: tags.teamIds },
+    {
+      label: "Story arcs",
+      options: tagCatalog.storyArcs,
+      ids: tags.storyArcIds,
+    },
   ];
 
   return (

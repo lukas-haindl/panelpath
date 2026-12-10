@@ -2,53 +2,47 @@
 
 ## Application structure
 
-| Path                | Responsibility                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| `src/app`           | App Router routes and layouts, metadata, theme tokens, and route-specific styles             |
-| `src/components`    | Shared components and client-side theme controls                                             |
-| `src/components/ui` | Source-owned shadcn/ui primitives                                                            |
-| `src/lib`           | Framework-independent reading guide types and rules, fictional catalog, and shared utilities |
-| `docs`              | Product scope, architecture, and roadmap                                                     |
+| Path                | Responsibility                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `src/app`           | Next.js App Router routes, metadata, theme tokens, local Inter font and route-specific UI        |
+| `src/components`    | Navigation, cards, interest controls, reader, shared browser-store hooks and theme controls      |
+| `src/components/ui` | Source-owned shadcn/ui Button                                                                    |
+| `src/lib`           | Framework-independent guide rules, catalogs, search/recommendations and validated browser stores |
+| `docs`              | Product scope, architecture, design implementation and roadmap                                   |
 
 ## Rendering and styling
 
-The App Router pre-renders `/`, `/guides`, `/guides/new`, and the three known `/guides/[slug]` routes from Server Components. Unknown guide slugs call `notFound()` and use a guide-specific recovery page. Landing discovery and the interactive editor use route-local Client Components. The `next-themes` provider defaults new visitors to light; existing saved light, dark or system choices still apply. The toggle persists manual overrides in the browser. The layout limits hydration suppression to the root element whose theme class the provider sets.
+Routes default to Server Components. Onboarding, discovery, search and profile interaction live in route-specific Client Components. `/` uses a small client redirect after reading the browser's onboarding state. `/search` and `/profile` await and validate `searchParams` on the server. Guide routes are statically generated from known slugs and unknown slugs use `notFound()`.
 
-Tailwind CSS v4 maps utilities to semantic theme tokens defined in `src/app/globals.css`. The landing uses those utilities for editorial lists and lightweight interest controls. The shadcn/ui Button lives in the repository and uses those tokens. `components.json` records the Tailwind setup and import aliases for future component additions.
+Tailwind v4 maps semantic tokens in `globals.css` to Figma's warm surfaces and red accents. Shared cards and navigation reuse those tokens. Responsive breakpoints use consistent rem units so their cascade order stays correct. Desktop uses three guide columns, tablet two and mobile one; search filters collapse below desktop. The profile overview becomes a compact grid on phones. Content grows naturally instead of copying Figma's clipped fixed-height containers.
 
-ESLint uses the Next.js Core Web Vitals, TypeScript, and React Hooks presets. Prettier owns formatting. Type checking generates App Router types before running `tsc --noEmit`. The pnpm lockfile keeps installs reproducible.
+Inter is self-hosted through `next/font/local` with its OFL license. No remote font request is required for build or runtime. `next-themes` defaults to light and respects saved light/dark/system choices. Root hydration suppression is limited to the theme-bearing HTML element. Native controls, pressed buttons, named landmarks, live counts, skip links, progress semantics and native modal dialogs provide keyboard and accessibility foundations.
 
-## Guide editing and issue-level filtering
+## Models and catalogs
 
-- `ComicIssue` contains catalog metadata. Each `ReadingGuideEntry` references an issue ID and stores its guide-specific notes, essential or optional relevance, and curated character, team, and story arc tags. Each issue can appear once per guide. The entry array is the author's reading order.
-- The editor exposes its draft through a route-local `useLocalDraft` hook backed by a small external store. Preview controls remain React state. Local pointer handling provides drag-and-drop. Move up and down controls use the same ordering operation and announce the new position to assistive technology.
-- The preview derives a list from the current guide and filters. An optional issue must match both filters when both are set. Essential issues bypass character and team filters, and essentials-only excludes every optional issue. The display keeps each item's original position. Story arc tags are displayed on entries.
-- The TypeScript domain functions have no React or browser dependency. `pnpm test` runs their tests with Node's built-in test runner.
+`ComicIssue` contains issue metadata. `ReadingGuideEntry` references an issue ID and stores notes, relevance and character/team/arc IDs. Entry order is the reading order. An issue may occur once in each guide.
 
-## Demo reader catalog
+`fictional-catalog.ts` and `demo-guides.ts` retain the original editor catalog and three original guides. `/guides` lists them. The original discovery utility and its domain tests remain available, although the old landing component has been superseded.
 
-- `src/lib/demo-guides.ts` contains three typed, original fictional guides with stable IDs and slugs. Editorial spotlight order and reason are reusable metadata, not live rankings. `getGuideDiscoveryTags` derives all available reader tags from entries. Each fixture also declares its editorial character/team focus in `interests`; regression tests ensure these interests occur in the guide. Discovery uses that focus rather than treating every crossover appearance as a guide's subject.
-- `/guides` lists the fixtures and `/guides/[slug]` resolves only known catalog slugs. Static params and page metadata come from the same catalog; no editor draft is published through these URLs.
-- `src/components/reading-guide-reader.tsx` is the shared Client Component for the standalone reader and editor preview. Both use `filterEntries` and support combined character/team filters, essentials-only and clearing all filters. Results keep original positions and distinguish an empty guide from no matching entries. Filter state is local to the view and resets on reload.
-- Regression tests check issue/tag references, unique IDs/slugs, reserved routes, spotlight metadata, discovery tags, and the fixture filtering contract.
+`mock-catalog.ts` owns the separate Figma presentation fixtures: interests, nine guides, typographic covers, seed reader/profile activity and followed profiles. A discriminated `GuideCover` supports text/shape placeholders or replaceable image assets. To use images, supply appropriately licensed local assets, or configure allowed remote image hosts. The fixtures adapt to PanelPath's existing guide/issue model; generated issue records are explicitly synthetic and displayed as such on detail pages. They are not Metron data or real community activity.
 
-## Landing discovery
+`catalog-search.ts` combines query tokens with type, experience, era, length and optional interest IDs. Groups combine with AND; selected options within each group use OR. Query matching includes related interest/search metadata. Relevance, popularity, trending, publication date and issue-count sorting never mutate the catalog. Recommendations score overlap across all selected interests and handle the no-match case explicitly.
 
-- The Server Component at `/` passes lightweight catalog summaries into `src/app/guide-discovery.tsx`; full entry data stays outside that client boundary. Spotlight links render on the server from the same fixture metadata.
-- `src/lib/guide-discovery.ts` filters by a single character and/or team, combining both choices. With no choices it preserves curated catalog order. It also projects summaries and orders editorial spotlight picks without modifying the source fixtures.
-- Interest buttons expose pressed state and use native keyboard activation. Selection updates the list immediately; a live result count announces changes. Clear and skip reset both choices, and the no-match action restores results with focus on the list heading. Choices are session state and do not alter reader filters or editor drafts.
+## Shared reader and preserved editor
 
-## Browser-local draft
+`ReadingGuideReader` serves standalone readers and the editor preview. Its optional tag catalog defaults to the original fictional tags, allowing the Figma mock readers to supply their own tags without changing filtering rules. `GuideTags` uses the same boundary. Optional entries must match character and team filters together; essential entries bypass both. Essentials-only excludes optional entries, and all results preserve original numbering.
 
-- `src/lib/local-draft.ts` owns the versioned `panelpath.reading-guide-draft` localStorage record and validates it as untrusted input. It reconstructs only supported fields, rejects unsupported versions, unknown/duplicate issues and tags, invalid relevance, wrong types and oversized text. Editor fields enforce the same text limits.
-- `useSyncExternalStore` uses a stable loading snapshot for SSR/hydration. Storage is read on subscription after hydration; no initial empty guide is written. Only explicit edits persist a full versioned snapshot. A new editor instance restores that snapshot, including order and all entry metadata.
-- Storage access/write errors retain editable session state and show an explicit fallback. Reset requires an inline confirmation and removes only the draft key; failed removal retains work and reports failure. Successful reset clears preview state and focuses the title.
-- No service, credentials, public reads or backend mutations are introduced. Multiple tabs are not synchronized; the last successful writer wins. Invalid/obsolete records remain untouched until the user edits or discards. Theme preferences use a separate key.
-- Tests use an injected storage adapter to cover schema validation, no initial writes, restore/reopen, reset, read/write/removal failures, and session fallback.
+The editor retains catalog search, drag-and-drop, keyboard move actions, notes, relevance, tags, preview and reset. `useLocalDraft` moved to shared components so the profile can read the real editor draft through the same validated store. A newly mounted editor/profile restores the latest saved copy. Profile draft inspection never writes an empty draft.
 
-## Future data boundaries
+## Browser-local state
 
-- Persist guide metadata and ordered entries separately from canonical comic issues. Reuse issue IDs across guides and enforce uniqueness of issue IDs within each guide.
-- Define how public guide discovery uses character, team, and story arc tags when implementing the discovery index.
-- Add Supabase/PostgreSQL with versioned migrations and ownership and visibility policies. Verify that drafts are private and published guides are readable before exposing public guide routes.
-- Query Metron through a dedicated server-side integration. Validate and map provider data to the internal issue model. Review attribution, caching, and rate limits before integrating it.
+- `local-draft.ts` owns version 1 of `panelpath.reading-guide-draft`. Validation rejects unsupported versions, unknown/duplicate issues and tags, invalid relevance/types and oversized text. Title, description and notes retain limits of 200, 10,000 and 5,000 characters.
+- `app-preferences.ts` owns version 1 of `panelpath.app-preferences`: onboarding completion, multiple interest IDs, profile name/handle, per-guide progress and followed guide/profile IDs. It reconstructs a whitelist of known IDs and valid field values; corrupt/obsolete data falls back without an initial overwrite.
+- Both use stable server/loading snapshots and `useSyncExternalStore`. Storage is read after hydration on subscription; only explicit changes write. Failed writes preserve current session state and report the durability limitation. Theme preferences use a separate key.
+- Following, progress, profile edits and created demo guides are local simulations. There is no account, public publishing, external mutation, synchronization or backup. Seed issue totals include mock historical reading; subsequent progress changes adjust that total. The actual editor draft remains private to its browser origin. Multiple tabs are not synchronized; last successful writer wins.
+
+Tests use Node's built-in runner and injected storage adapters. They cover ordering/filter rules, catalog references, combined search/sorts, recommendations, schema validation, hydration protection, restore/reset and storage read/write/removal failures. ESLint, Prettier and strict TypeScript run through `pnpm check`.
+
+## Future boundaries
+
+Introduce persistence and external providers only for their requested milestones. Keep provider credentials and privileged access server-side, validate provider records and map them to PanelPath's model. Persist guide metadata and ordered entries separately from canonical issues. Define ownership/publication rules, private drafts and tested PostgreSQL row-level security before public data access or mutations. Review licensing, attribution, caching and rate limits before replacing mock assets or metadata with provider content.

@@ -12,36 +12,65 @@
   --color-accent: var(--accent);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-brand: var(--brand);
+  --color-selected: var(--selected);
+  --color-placeholder-ink: #242732;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 :root {
-  --background: #fbfbf8;
-  --foreground: #171914;
-  --muted-foreground: #50534a;
-  --surface: #efefe9;
-  --primary: #d7f85b;
-  --primary-foreground: #171914;
-  --accent: #e9eddf;
-  --border: #cecec4;
-  --ring: #505c19;
+  --background: #f8f7f4;
+  --foreground: #202124;
+  --muted-foreground: #686a70;
+  --surface: #ffffff;
+  --primary: #2c2c2c;
+  --primary-foreground: #f5f5f5;
+  --accent: #f1efeb;
+  --border: #e6e3dd;
+  --ring: #b92f39;
+  --brand: #b92f39;
+  --selected: #f8e8e8;
 }
 
 .dark {
-  --background: #141613;
-  --foreground: #f7f8ef;
-  --muted-foreground: #b9bdb0;
-  --surface: #1c201a;
-  --primary: #d7f85b;
-  --primary-foreground: #171914;
-  --accent: #30372a;
-  --border: #42473d;
-  --ring: #d7f85b;
+  --background: #19191b;
+  --foreground: #f5f3ef;
+  --muted-foreground: #bdbbc2;
+  --surface: #242427;
+  --primary: #eeeae4;
+  --primary-foreground: #202124;
+  --accent: #323034;
+  --border: #48454b;
+  --ring: #f398a0;
+  --brand: #f398a0;
+  --selected: #42272c;
 }
 
 @layer base {
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.2;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--brand);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   a:focus-visible {

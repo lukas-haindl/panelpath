@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SiteHeader } from "@/components/site-header";
+import { AppFooter } from "@/components/app-footer";
 import { Button } from "@/components/ui/button";
 
 import { ReadingGuideEditor } from "./reading-guide-editor";
@@ -38,6 +39,7 @@ export default function NewGuidePage() {
         </div>
         <ReadingGuideEditor />
       </main>
+      <AppFooter />
     </>
   );
 }
