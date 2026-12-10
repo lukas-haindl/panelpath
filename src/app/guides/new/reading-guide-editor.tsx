@@ -11,7 +11,7 @@ import { CatalogPanel } from "./catalog-panel";
 import styles from "./editor.module.css";
 import { EntryOrder } from "./entry-order";
 import { ReaderPreview } from "./reader-preview";
-import { useLocalDraft } from "./use-local-draft";
+import { useLocalDraft } from "@/components/use-local-draft";
 
 const issuesById = new Map(comicCatalog.map((issue) => [issue.id, issue]));
 

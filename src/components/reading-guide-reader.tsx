@@ -13,15 +13,25 @@ import {
 
 import styles from "./reading-guide-reader.module.css";
 
+export interface ReaderTagCatalog {
+  characters: readonly { id: string; name: string }[];
+  teams: readonly { id: string; name: string }[];
+  storyArcs: readonly { id: string; name: string }[];
+}
+const defaultTags: ReaderTagCatalog = { characters, teams, storyArcs };
+
 export function ReadingGuideReader({
   guide,
   issuesById,
   preview = false,
+  tagCatalog = defaultTags,
 }: {
   guide: ReadingGuide;
   issuesById: ReadonlyMap<string, ComicIssue>;
   preview?: boolean;
+  tagCatalog?: ReaderTagCatalog;
 }) {
+  const { characters, teams, storyArcs } = tagCatalog;
   const [filters, setFilters] = useState<ReaderFilters>({});
   const visible = filterEntries(guide, filters);
   const sectionId = preview ? "reader-preview" : "reading-order";

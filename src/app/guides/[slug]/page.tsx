@@ -7,18 +7,21 @@ import { ReadingGuideReader } from "@/components/reading-guide-reader";
 import { SiteHeader } from "@/components/site-header";
 import { demoGuides, getDemoGuide } from "@/lib/demo-guides";
 import { comicCatalog } from "@/lib/fictional-catalog";
+import { getMockGuide, mockGuides, mockReaderTags } from "@/lib/mock-catalog";
+import { GuideActivity } from "@/components/guide-activity";
+import { AppFooter } from "@/components/app-footer";
 
 type GuidePageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return demoGuides.map(({ slug }) => ({ slug }));
+  return [...demoGuides, ...mockGuides].map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: GuidePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const guide = getDemoGuide(slug);
+  const guide = getDemoGuide(slug) ?? getMockGuide(slug)?.guide;
   if (!guide) notFound();
   return {
     title: `${guide.title} — PanelPath`,
@@ -28,7 +31,8 @@ export async function generateMetadata({
 
 export default async function GuidePage({ params }: GuidePageProps) {
   const { slug } = await params;
-  const guide = getDemoGuide(slug);
+  const mock = getMockGuide(slug);
+  const guide = getDemoGuide(slug) ?? mock?.guide;
   if (!guide) notFound();
 
   return (
@@ -47,7 +51,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </Link>
         <header className="mt-6 max-w-3xl">
           <p className="text-sm font-semibold text-muted-foreground">
-            Demo guide · Original fictional comics
+            {mock
+              ? "UI demo · Synthetic issue records"
+              : "Demo guide · Original fictional comics"}
           </p>
           <h1 className="mt-3 text-4xl leading-tight font-black tracking-[-0.06em] sm:text-5xl">
             {guide.title}
@@ -55,14 +61,24 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <p className="mt-4 leading-relaxed text-muted-foreground">
             {guide.description}
           </p>
-          <GuideTags guide={guide} />
+          <GuideTags
+            guide={guide}
+            tagCatalog={mock ? mockReaderTags : undefined}
+          />
         </header>
+        {mock && <GuideActivity guideId={mock.id} />}
         <ReadingGuideReader
-          key={guide.id}
+          key={slug}
           guide={guide}
-          issuesById={new Map(comicCatalog.map((issue) => [issue.id, issue]))}
+          issuesById={
+            new Map(
+              (mock?.issues ?? comicCatalog).map((issue) => [issue.id, issue]),
+            )
+          }
+          tagCatalog={mock ? mockReaderTags : undefined}
         />
       </main>
+      <AppFooter />
     </>
   );
 }
