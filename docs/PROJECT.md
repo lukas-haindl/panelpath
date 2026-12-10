@@ -12,10 +12,12 @@ PanelPath helps comic readers answer what to read next. A reading guide explains
 
 ## Current prototype
 
-The landing page introduces the project through a curated fictional guide catalog. At `/guides/new`, authors can search a fictional catalog, order issues, add notes and character, team, and story arc tags, and mark each issue essential or optional. The reader preview applies issue-level character and team filters together. Essential issues stay visible, and filtered results preserve their positions in the original guide. Story arc tags appear in the preview. One validated, versioned draft is saved on the current browser and restored after reloading or returning to the editor, with explicit reset and a session-only fallback when storage is unavailable. Public guide discovery, publishing, accounts, cloud persistence, and external comic metadata are future milestones.
+The Figma-based UI provides onboarding with persistent character/team interests, personalized discovery, a dedicated filtered/sorted search page and a profile with progress, created guides, followed guides and followed profiles. These features use a clearly separated local mock catalog and validated browser preferences. They do not introduce accounts, live rankings, public discovery, publishing or cloud persistence.
+
+At `/guides/new`, authors can still search the original fictional catalog, order issues, add notes and character, team, and story arc tags, and mark each issue essential or optional. The reader preview applies character and team filters together. Essential issues stay visible, and results preserve original positions. One validated, versioned draft is restored after reloading or returning to the editor, with explicit reset and a session-only fallback. The profile also displays that actual local draft.
 
 Three original demo guides can also be read directly at `/guides/[slug]`, with a catalog at `/guides`. The standalone reader and editor preview share the filtering UI and rules, including a clear-filters action. These fixed demos are not published user drafts and need no account.
 
-The landing page starts with character and team interests and immediately narrows the curated demo list. Current Hot Guides is explicitly an editorial demo selection. New visitors see a light default while saved theme choices remain respected. Public community discovery is still a future milestone.
+New visitors enter through `/onboarding`; continuing or skipping opens `/discover`. All new mock guide links resolve to the shared reader, with clearly labeled synthetic issue records and browser-local following/progress. Covers and profile data remain replaceable fixtures. New visitors see a light default and saved theme choices remain respected. Public community discovery and authoritative external metadata remain future milestones.
 
 The product is centered on original descriptions and issue ordering. It does not distribute scans or digitized comics.
